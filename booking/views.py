@@ -28,8 +28,8 @@ def register_view(request):
 def is_booking_open():
     """Check if current time is between 08:00 AM and 10:00 AM."""
     now = timezone.localtime().time()
-    start_time = time(14, 0)
-    end_time = time(15, 0)
+    start_time = time(10, 0)
+    end_time = time(11, 0)
     return start_time <= now <= end_time
 
 @login_required
