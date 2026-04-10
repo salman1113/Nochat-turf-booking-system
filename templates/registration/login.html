@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<style>
+    .auth-wrap {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 75vh;
+    }
+
+    .auth-card {
+        width: 100%;
+        max-width: 380px;
+    }
+
+    .auth-title {
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        margin-bottom: 0.35rem;
+    }
+
+    .auth-subtitle {
+        font-size: 0.875rem;
+        color: var(--text-muted);
+        margin-bottom: 2rem;
+    }
+
+    .auth-footer {
+        text-align: center;
+        margin-top: 1.5rem;
+        font-size: 0.85rem;
+        color: var(--text-muted);
+    }
+
+    .auth-footer a {
+        color: var(--green);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .auth-footer a:hover {
+        text-decoration: underline;
+    }
+</style>
+
+<div class="auth-wrap">
+    <div class="auth-card card">
+        <div class="auth-title">Welcome back</div>
+        <p class="auth-subtitle">Login to book your daily match slot.</p>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {% if form.non_field_errors %}
+                {% for error in form.non_field_errors %}
+                    <div class="alert alert-error">{{ error }}</div>
+                {% endfor %}
+            {% endif %}
+
+            <div class="form-group">
+                <label for="id_username">Username</label>
+                <input type="text" name="username" id="id_username" autocomplete="username" maxlength="150" required>
+            </div>
+
+            <div class="form-group">
+                <label for="id_password">Password</label>
+                <input type="password" name="password" id="id_password" autocomplete="current-password" required>
+            </div>
+
+            <button type="submit" class="btn" style="width:100%; padding:0.8rem; margin-top:0.5rem;">Login</button>
+        </form>
+
+        <p class="auth-footer">
+            No account? <a href="{% url 'register' %}">Register here</a>
+        </p>
+    </div>
+</div>
+
+{% endblock %}

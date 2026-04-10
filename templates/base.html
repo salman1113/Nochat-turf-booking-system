@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nochat Turf Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #000000;
+            --surface: #0f0f0f;
+            --surface2: #1a1a1a;
+            --border: #2a2a2a;
+            --green: #22c55e;
+            --green-dim: rgba(34, 197, 94, 0.12);
+            --green-border: rgba(34, 197, 94, 0.3);
+            --yellow: #eab308;
+            --yellow-dim: rgba(234, 179, 8, 0.12);
+            --yellow-border: rgba(234, 179, 8, 0.3);
+            --red: #ef4444;
+            --red-dim: rgba(239, 68, 68, 0.1);
+            --text: #ffffff;
+            --text-secondary: #a1a1aa;
+            --text-muted: #52525b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            line-height: 1.6;
+        }
+
+        /* ─── NAVBAR ─── */
+        .navbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            padding: 0 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 60px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar-brand {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            text-decoration: none;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-brand .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            display: inline-block;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .navbar-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .navbar-links a:hover {
+            color: var(--text);
+        }
+
+        .navbar-links span {
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+        }
+
+        .navbar-links strong {
+            color: var(--green);
+            font-weight: 600;
+        }
+
+        .navbar-links button {
+            background: none;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            font-size: 0.875rem;
+            padding: 0.35rem 0.9rem;
+            border-radius: 6px;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            transition: all 0.2s;
+        }
+
+        .navbar-links button:hover {
+            border-color: var(--text-muted);
+            color: var(--text);
+        }
+
+        /* ─── LAYOUT ─── */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2.5rem 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* ─── BUTTONS ─── */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.4rem;
+            background: var(--green);
+            color: #000;
+            font-weight: 700;
+            font-size: 0.9rem;
+            padding: 0.65rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            transition: opacity 0.2s, transform 0.15s;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .btn:hover {
+            opacity: 0.88;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+            font-weight: 500;
+        }
+
+        .btn-outline:hover {
+            color: var(--text);
+            border-color: var(--text-muted);
+            opacity: 1;
+        }
+
+        .btn-disabled {
+            background: var(--surface2) !important;
+            color: var(--text-muted) !important;
+            cursor: not-allowed !important;
+            opacity: 1 !important;
+            border: 1px solid var(--border);
+        }
+
+        .btn-disabled:hover {
+            transform: none !important;
+        }
+
+        /* ─── CARDS / PANELS ─── */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+        }
+
+        /* ─── ALERTS ─── */
+        .alert {
+            padding: 0.85rem 1.1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            animation: slideIn 0.3s ease;
+        }
+
+        .alert-success {
+            background: var(--green-dim);
+            border: 1px solid var(--green-border);
+            color: var(--green);
+        }
+
+        .alert-error {
+            background: var(--red-dim);
+            border: 1px solid rgba(239,68,68,0.3);
+            color: #f87171;
+        }
+
+        .alert-warning {
+            background: var(--yellow-dim);
+            border: 1px solid var(--yellow-border);
+            color: var(--yellow);
+        }
+
+        /* ─── FORMS ─── */
+        .form-group {
+            margin-bottom: 1.25rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--text-secondary);
+        }
+
+        .form-control,
+        .form-group input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background: var(--surface2);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            color: var(--text);
+            font-size: 0.95rem;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus,
+        .form-group input:focus {
+            border-color: var(--green);
+        }
+
+        /* ─── DIVIDER ─── */
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 1.5rem 0;
+        }
+
+        /* ─── ANIMATIONS ─── */
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 1rem;
+                flex-wrap: wrap;
+                height: auto;
+                padding: 0.75rem 1rem;
+                gap: 0.75rem;
+            }
+            .navbar-links {
+                gap: 0.8rem;
+                flex-wrap: wrap;
+            }
+            .container {
+                padding: 1.5rem 1rem;
+            }
+            .card {
+                padding: 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div style="display:flex; align-items:center; gap:1.5rem;">
+            <a href="{% url 'dashboard' %}" class="navbar-brand">
+                <span class="dot"></span>
+                Nochat Turf
+            </a>
+            {% if user.is_authenticated %}
+            <div style="display:flex; align-items:center; gap:0.75rem; border-left:1px solid var(--border); padding-left:1.5rem;">
+                <!-- User icon + name -->
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <div style="width:28px; height:28px; background:var(--green-dim); border:1px solid var(--green-border); border-radius:50%; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#22c55e" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+                    </div>
+                    <span style="font-size:0.875rem; color:var(--text-secondary);">
+                        <strong style="color:var(--green);">{{ user.username }}</strong>
+                    </span>
+                </div>
+                <!-- Logout -->
+                <form action="{% url 'logout' %}" method="post" style="display:inline;">
+                    {% csrf_token %}
+                    <button type="submit" style="background:none; border:1px solid var(--border); color:var(--text-muted); font-size:0.8rem; padding:0.3rem 0.75rem; border-radius:6px; cursor:pointer; font-family:inherit; transition:all 0.2s;" onmouseover="this.style.color='#fff'; this.style.borderColor='#3a3a3a';" onmouseout="this.style.color='#71717a'; this.style.borderColor='#2a2a2a';">Logout</button>
+                </form>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Right side -->
+        <div class="navbar-links">
+            {% if user.is_authenticated %}
+                <a href="{% url 'history' %}" style="display:inline-flex; align-items:center; gap:0.4rem; background:var(--surface2); border:1px solid var(--border); color:var(--text-secondary); font-size:0.8rem; font-weight:600; padding:0.35rem 0.85rem; border-radius:6px; text-decoration:none; transition:all 0.2s;" onmouseover="this.style.color='#fff'; this.style.borderColor='#3a3a3a';" onmouseout="this.style.color='#a1a1aa'; this.style.borderColor='#2a2a2a';">
+                    <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 8v4l3 3M3.05 11a9 9 0 1 0 .5-3"/><path d="M3 4v4h4"/></svg>
+                    History
+                </a>
+            {% else %}
+                <a href="{% url 'login' %}">Login</a>
+                <a href="{% url 'register' %}" class="btn" style="padding: 0.35rem 0.9rem; font-size:0.875rem; color:#fff;">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <div class="container">
+        {% if messages %}
+            <div style="margin-bottom: 1.5rem;">
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">{{ message }}</div>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% block content %}{% endblock %}
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const passwordInputs = document.querySelectorAll('input[type="password"]');
+            passwordInputs.forEach(function(input) {
+                const wrapper = document.createElement('div');
+                wrapper.style.cssText = 'position:relative; display:flex; align-items:center; width:100%;';
+                input.parentNode.insertBefore(wrapper, input);
+                wrapper.appendChild(input);
+                input.style.paddingRight = '40px';
+
+                const btn = document.createElement('span');
+                btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+                btn.style.cssText = 'position:absolute; right:12px; cursor:pointer; color:#71717a; display:flex; align-items:center; transition:color 0.2s;';
+                btn.onmouseover = () => btn.style.color = '#fff';
+                btn.onmouseout = () => btn.style.color = '#71717a';
+                wrapper.appendChild(btn);
+
+                btn.addEventListener('click', function() {
+                    if (input.type === 'password') {
+                        input.type = 'text';
+                        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path><line x1="1" y1="1" x2="23" y2="23"></line></svg>';
+                    } else {
+                        input.type = 'password';
+                        btn.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path><circle cx="12" cy="12" r="3"></circle></svg>';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
